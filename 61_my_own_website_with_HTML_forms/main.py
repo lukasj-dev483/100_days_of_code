@@ -30,11 +30,10 @@ def send_email():
     password = os.environ.get("password")
     with smtplib.SMTP('smtp.gmail.com',587) as connection:
         connection.starttls()
-        connection.login(user = sender,password = password)
+        connection.login(user = receiver,password = password)
         connection.sendmail(from_addr=sender,to_addrs=receiver,msg = f'Subject: Message from {name} \n\n{message}')
     return render_template("file.html")
 
 if __name__ == "__main__":
     app.run(debug = True)
     json = requests.get("https://www.npoint.io/docs/040bebb704b98a8c4030").json()
-    print(json)
