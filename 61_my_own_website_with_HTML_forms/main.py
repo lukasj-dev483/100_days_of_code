@@ -23,7 +23,6 @@ def show_about():
 
 @app.route("/get_email",methods=["POST"])
 def send_email():
-    sender = request.form["email"]
     receiver = os.environ.get("receiver")
     name = request.form["name"]
     message = request.form["message"]
@@ -31,9 +30,10 @@ def send_email():
     with smtplib.SMTP('smtp.gmail.com',587) as connection:
         connection.starttls()
         connection.login(user = receiver,password = password)
-        connection.sendmail(from_addr=sender,to_addrs=receiver,msg = f'Subject: Message from {name} \n\n{message}')
+        connection.sendmail(from_addr=receiver,to_addrs=receiver,msg = f'Subject: Message from {name} \n\n{message}')
     return render_template("file.html")
 
 if __name__ == "__main__":
     app.run(debug = True)
     json = requests.get("https://www.npoint.io/docs/040bebb704b98a8c4030").json()
+    print(json)
